@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>✨ IMPERIAL PALACE ✨ | @winterMER3OSTb & @pytanov_official</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Playfair Display', system-ui, sans-serif;
+        }
+
+        :root {
+            --deep-navy: #0A1220;
+            --rich-blue: #0F1A2F;
+            --royal-gold: #FFD700;
+            --soft-gold: rgba(255, 215, 0, 0.7);
+            --glass-bg: rgba(8, 15, 30, 0.8);
+            --glass-border: rgba(255, 215, 0, 0.3);
+            --win-glow: 0 0 30px #0f0, 0 0 60px #0f0;
+            --lose-glow: 0 0 30px #f00, 0 0 60px #f00;
+        }
+
+        body {
+            background: radial-gradient(ellipse at 30% 35%, #0F2A4A, #020814);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(8px, 2vw, 25px);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Золотое сияние на фоне */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.1) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(255,215,0,0.08) 0%, transparent 45%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Анимированные золотые частицы */
+        .particles {
+            position: fixed;
+            inset: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><circle cx="50" cy="70" r="5" fill="rgba(255,215,0,0.2)"/><circle cx="300" cy="150" r="4" fill="rgba(255,215,0,0.15)"/><circle cx="150" cy="320" r="6" fill="rgba(255,215,0,0.1)"/><circle cx="350" cy="280" r="3" fill="rgba(255,215,0,0.25)"/><circle cx="220" cy="80" r="5" fill="rgba(255,215,0,0.2)"/></svg>');
+            opacity: 0.6;
+            animation: floatParticles 150s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatParticles {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-600px) scale(1.3); }
+        }
+
+        /* Эффекты выигрыша/проигрыша */
+        .win-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, transparent 70%);
+            animation: winFlash 0.8s ease-out;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes winFlash {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(1.5); }
+        }
+
+        .lose-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255,0,0,0.2) 0%, transparent 70%);
+            animation: loseFlash 0.6s ease-out;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes loseFlash {
+            0% { opacity: 0; filter: blur(5px); }
+            30% { opacity: 1; filter: blur(2px); }
+            100% { opacity: 0; filter: blur(10px); }
+        }
+
+        /* Тряска экрана при проигрыше */
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-15px); }
+            40% { transform: translateX(15px); }
+            60% { transform: translateX(-8px); }
+            80% { transform: translateX(8px); }
+        }
+
+        /* Конфетти (имитация) */
+        .confetti {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: gold;
+            opacity: 0.7;
+            animation: confettiFall 2s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== ГЛАВНЫЙ КОНТЕЙНЕР ===== */
+        .casino-container {
+            max-width: 1600px;
+            width: 100%;
+            background: rgba(6, 12, 25, 0.8);
+            backdrop-filter: blur(20px) saturate(200%);
+            -webkit-backdrop-filter: blur(20px) saturate(200%);
+            border-radius: min(50px, 6vw);
+            padding: clamp(16px, 3vw, 35px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.9), 
+                        0 0 0 2px rgba(255,215,0,0.3),
+                        0 0 70px rgba(255,215,0,0.3);
+            border: 1px solid var(--glass-border);
+            z-index: 2;
+            position: relative;
+        }
+
+        /* ШАПКА */
+        .creators {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: clamp(15px, 3vh, 30px);
+            padding: clamp(12px, 2vw, 22px) clamp(18px, 3vw, 40px);
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(255,215,0,0.2));
+            border-radius: 100px;
+            border: 1px solid gold;
+            box-shadow: 0 0 40px gold, inset 0 0 20px rgba(255,215,0,0.3);
+            animation: royalPulse 4s infinite ease-in-out;
+        }
+
+        @keyframes royalPulse {
+            0% { box-shadow: 0 0 30px gold, inset 0 0 15px gold; }
+            50% { box-shadow: 0 0 80px #ffd700, inset 0 0 40px #ffaa00; }
+            100% { box-shadow: 0 0 30px gold, inset 0 0 15px gold; }
+        }
+
+        .creators span {
+            font-size: clamp(1rem, 3vw, 1.6rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: clamp(2px, 1vw, 6px);
+            text-shadow: 0 0 30px gold;
+            background: rgba(0,0,0,0.6);
+            padding: clamp(6px, 1.5vw, 14px) clamp(14px, 3vw, 35px);
+            border-radius: 60px;
+            border: 1px solid rgba(255,255,255,0.2);
+            white-space: nowrap;
+        }
+
+        .creators .left {
+            color: gold;
+            transform: skewX(-5deg);
+            border-right: 3px solid gold;
+        }
+
+        .creators .right {
+            color: gold;
+            transform: skewX(5deg);
+            border-left: 3px solid gold;
+        }
+
+        /* АВТОРИЗАЦИЯ */
+        .auth-section {
+            background: rgba(0,0,0,0.6);
+            border-radius: min(40px, 5vw);
+            padding: clamp(20px, 3vw, 35px);
+            margin-bottom: clamp(20px, 4vh, 40px);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 0 60px #000, 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .auth-title {
+            color: white;
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 20px gold;
+        }
+
+        .telegram-input {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        @media (min-width: 500px) {
+            .telegram-input { flex-direction: row; }
+        }
+
+        .telegram-input input {
+            flex: 2;
+            padding: clamp(16px, 2.5vw, 22px) clamp(18px, 3vw, 28px);
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,215,0,0.3);
+            border-radius: 60px;
+            color: white;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .telegram-input input:focus {
+            border-color: gold;
+            box-shadow: 0 0 40px gold;
+            background: rgba(255,215,0,0.1);
+        }
+
+        .telegram-input button {
+            flex: 1;
+            padding: clamp(16px, 2.5vw, 22px) clamp(18px, 3vw, 28px);
+            background: linear-gradient(145deg, #0088cc, #005f8c);
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid gold;
+            box-shadow: 0 5px 0 #004466, 0 10px 20px black;
+        }
+
+        .telegram-input button:active { transform: translateY(5px); box-shadow: 0 2px 0 #004466; }
+
+        .user-info {
+            margin-top: 25px;
+            padding: clamp(18px, 2.5vw, 25px);
+            background: rgba(0,0,0,0.8);
+            border-radius: 30px;
+            border-left: 6px solid gold;
+            color: white;
+            display: none;
+            flex-wrap: wrap;
+            gap: 15px 20px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info.active { display: flex; }
+
+        .username {
+            font-weight: bold;
+            color: gold;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            text-shadow: 0 0 15px gold;
+        }
+
+        .spins-left, .balance {
+            background: rgba(0,0,0,0.9);
+            padding: clamp(8px, 1.5vw, 15px) clamp(16px, 2.5vw, 28px);
+            border-radius: 60px;
+            border: 1px solid gold;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            box-shadow: inset 0 0 10px gold;
+        }
+
+        .balance { color: #0ff; font-weight: bold; }
+
+        /* ПРОМОКОДЫ */
+        .promo-section { margin-top: 20px; }
+
+        .promo-input {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .promo-input input {
+            flex: 2;
+            padding: clamp(16px, 2.5vw, 22px) clamp(18px, 3vw, 28px);
+            background: rgba(0,0,0,0.7);
+            border: 2px solid rgba(255,215,0,0.4);
+            border-radius: 60px;
+            color: gold;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .promo-input button {
+            flex: 0 1 auto;
+            padding: clamp(16px, 2.5vw, 22px) clamp(20px, 4vw, 45px);
+            background: linear-gradient(145deg, gold, #b8860b);
+            border: none;
+            border-radius: 60px;
+            color: #0A0F1F;
+            font-weight: bold;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 5px 0 #9e7b0b, 0 10px 20px black;
+        }
+
+        .promo-input button:active { transform: translateY(5px); box-shadow: 0 2px 0 #9e7b0b; }
+
+        /* ЛЕНТА ВЫИГРЫШЕЙ */
+        .wins-stats {
+            background: rgba(0,0,0,0.6);
+            border-radius: 25px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid gold;
+        }
+
+        .win-entry {
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            transition: 0.2s;
+        }
+
+        .win-entry:hover {
+            background: rgba(255,215,0,0.1);
+            transform: scale(1.02);
+        }
+
+        .win-username { color: gold; font-weight: 600; }
+        .win-amount { color: #0f0; font-weight: 600; }
+
+        /* СЕТКА ИГР */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+            gap: clamp(18px, 2.5vw, 35px);
+            margin: 40px 0;
+        }
+
+        .game-card {
+            background: linear-gradient(145deg, #0F1A2F, #080F20);
+            border-radius: min(45px, 5vw);
+            padding: clamp(20px, 2.5vw, 28px);
+            border: 1px solid rgba(255,215,0,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,215,0,0.2);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .game-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 60px black, 0 0 0 2px gold, 0 0 50px gold;
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-title {
+            color: gold;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: clamp(2px, 1vw, 5px);
+            text-shadow: 0 0 30px orange, 0 0 60px gold;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* АНИМАЦИИ ИГР */
+        @keyframes slotSpin {
+            0% { transform: translateY(0) rotateX(0); }
+            20% { transform: translateY(-40px) rotateX(30deg); }
+            40% { transform: translateY(40px) rotateX(-30deg); }
+            60% { transform: translateY(-20px) rotateX(15deg); }
+            80% { transform: translateY(20px) rotateX(-15deg); }
+            100% { transform: translateY(0) rotateX(0); }
+        }
+
+        .spinning-slot { 
+            animation: slotSpin 0.5s cubic-bezier(0.3, 0.9, 0.4, 1.1); 
+        }
+
+        @keyframes rollDice3D {
+            0% { transform: rotateX(0) rotateY(0) translateY(0); }
+            30% { transform: rotateX(360deg) rotateY(180deg) translateY(-40px); }
+            60% { transform: rotateX(720deg) rotateY(360deg) translateY(-20px); }
+            100% { transform: rotateX(1080deg) rotateY(720deg) translateY(0); }
+        }
+
+        .rolling-dice { 
+            animation: rollDice3D 1s ease-out; 
+        }
+
+        @keyframes spinWheel {
+            0% { transform: rotate(0deg); }
+            80% { transform: rotate(1260deg); }
+            90% { transform: rotate(1410deg); }
+            100% { transform: rotate(1440deg); }
+        }
+
+        .spinning-wheel { 
+            animation: spinWheel 2.8s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; 
+        }
+
+        @keyframes flipCard {
+            0% { transform: rotateY(0) scale(1); }
+            50% { transform: rotateY(180deg) scale(1.1); }
+            100% { transform: rotateY(0) scale(1); }
+        }
+
+        .flipping-card { 
+            animation: flipCard 0.7s ease; 
+        }
+
+        @keyframes tossCoin {
+            0% { transform: translateY(0) rotateY(0); }
+            30% { transform: translateY(-100px) rotateY(720deg); }
+            70% { transform: translateY(-50px) rotateY(1080deg); }
+            100% { transform: translateY(0) rotateY(1440deg); }
+        }
+
+        .tossing-coin { 
+            animation: tossCoin 1.2s ease-out; 
+        }
+
+        @keyframes explodeMine {
+            0% { transform: scale(1); background: #8b0000; }
+            30% { transform: scale(1.5); background: #ff4500; box-shadow: 0 0 80px red; }
+            60% { transform: scale(1.2); background: #ff8c00; }
+            100% { transform: scale(1); background: #330; }
+        }
+
+        .explode-mine { 
+            animation: explodeMine 0.6s ease; 
+        }
+
+        @keyframes winPulse {
+            0% { box-shadow: 0 0 20px gold; }
+            50% { box-shadow: 0 0 60px gold, 0 0 120px #0f0; }
+            100% { box-shadow: 0 0 20px gold; }
+        }
+
+        .win-pulse {
+            animation: winPulse 1s ease infinite;
+        }
+
+        /* ИГРОВЫЕ ЭЛЕМЕНТЫ */
+        .slot-machine, .russian-roulette, .dice-game {
+            background: #0C1222;
+            border-radius: 35px;
+            padding: 22px 18px;
+            border: 2px solid;
+            box-shadow: inset 0 0 40px #000;
+            width: 100%;
+        }
+
+        .slot-machine { border-color: gold; }
+        .russian-roulette { border-color: #8b0000; }
+        .dice-game { border-color: #00aa88; }
+
+        .reels {
+            display: flex;
+            justify-content: center;
+            gap: clamp(8px, 2vw, 18px);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .reel {
+            width: clamp(70px, 15vw, 110px);
+            height: clamp(70px, 15vw, 110px);
+            background: #1A1F35;
+            border-radius: min(20px, 3vw);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(3rem, 8vw, 4.5rem);
+            border: 2px solid gold;
+            box-shadow: 0 0 25px gold;
+            transition: 0.3s;
+        }
+
+        .game-button {
+            width: 100%;
+            padding: clamp(16px, 2.5vw, 22px);
+            background: linear-gradient(145deg, #ffd700, #b8860b);
+            border: none;
+            border-radius: 60px;
+            color: #0A0F1F;
+            font-weight: 900;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid white;
+            margin-top: 18px;
+            box-shadow: 0 6px 0 #9e7b0b, 0 12px 30px black;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .game-button:hover::after {
+            opacity: 1;
+        }
+
+        .game-button:active { transform: translateY(6px); box-shadow: 0 2px 0 #9e7b0b; }
+
+        .game-result {
+            margin-top: 20px;
+            padding: clamp(14px, 2vw, 20px);
+            border-radius: 30px;
+            font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+            font-weight: bold;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .win { 
+            background: rgba(0,255,0,0.2); 
+            color: #0f0; 
+            border: 2px solid #0f0; 
+            box-shadow: 0 0 30px #0f0, inset 0 0 20px #0f0;
+            animation: winGlow 1.5s infinite;
+        }
+
+        @keyframes winGlow {
+            0% { box-shadow: 0 0 30px #0f0, inset 0 0 20px #0f0; }
+            50% { box-shadow: 0 0 60px #0f0, inset 0 0 40px #0f0; }
+            100% { box-shadow: 0 0 30px #0f0, inset 0 0 20px #0f0; }
+        }
+
+        .lose { 
+            background: rgba(255,0,0,0.15); 
+            color: #f77; 
+            border: 2px solid red; 
+            box-shadow: 0 0 30px red, inset 0 0 20px red;
+        }
+
+        .chambers {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .chamber {
+            width: clamp(45px, 8vw, 55px);
+            height: clamp(45px, 8vw, 55px);
+            border-radius: 50%;
+            background: #2a2f42;
+            border: 2px solid #8b0000;
+            transition: 0.3s;
+        }
+
+        .dice-container {
+            display: flex;
+            justify-content: center;
+            gap: clamp(18px, 3vw, 30px);
+            flex-wrap: wrap;
+        }
+
+        .die {
+            width: clamp(80px, 15vw, 100px);
+            height: clamp(80px, 15vw, 100px);
+            background: white;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(3rem, 6vw, 4rem);
+            color: #00aa88;
+            box-shadow: 0 0 40px #00aa88;
+        }
+
+        .wheel {
+            width: clamp(140px, 25vw, 200px);
+            height: clamp(140px, 25vw, 200px);
+            border-radius: 50%;
+            background: conic-gradient(red 0deg 60deg, blue 60deg 120deg, green 120deg 180deg, gold 180deg 240deg, purple 240deg 300deg, orange 300deg 360deg);
+            margin: 15px auto;
+            border: 5px solid gold;
+            box-shadow: 0 0 60px gold;
+        }
+
+        .mines-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .mine-cell {
+            aspect-ratio: 1/1;
+            background: #2a2f42;
+            border: 2px solid gold;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .footer {
+            margin-top: 45px;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            border-top: 2px solid rgba(255,215,0,0.3);
+            padding-top: 30px;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .footer strong { 
+            color: gold; 
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            text-shadow: 0 0 15px gold;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles"></div>
+    <div class="casino-container">
+        <div class="creators">
+            <span class="left">⚜️@winterMER3OSTb⚜️</span>
+            <span class="right">⚜️@pytanov_official⚜️</span>
+        </div>
+
+        <div class="auth-section">
+            <div class="auth-title"><span>👑</span> IMPERIAL ENTRANCE</div>
+            <div class="telegram-input">
+                <input type="text" id="tgUsername" placeholder="@username" value="@">
+                <button id="loginBtn" onclick="login()">ENTER</button>
+            </div>
+            <div class="user-info" id="userInfo">
+                <span class="username" id="displayUsername"></span>
+                <span class="spins-left" id="spinsDisplay">0/♾️</span>
+                <span class="balance" id="balanceDisplay">0 ⭐</span>
+            </div>
+
+            <div class="promo-section">
+                <div class="promo-input">
+                    <input type="text" id="promoCode" placeholder="PROMO CODE" maxlength="12" autocomplete="off">
+                    <button onclick="activatePromo()">ACTIVATE</button>
+                </div>
+            </div>
+
+            <div class="wins-stats" id="winsList"></div>
+        </div>
+
+        <div class="games-grid" id="gamesGrid"></div>
+
+        <div class="footer">
+            <p>© IMPERIAL PALACE | <strong>@winterMER3OSTb</strong> & <strong>@pytanov_official</strong></p>
+            <p>⭐ JACKPOT 50 ⭐ | PROMO CODES IN TELEGRAM ⭐</p>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ТВОИ ДАННЫЕ ====================
+        const TELEGRAM_BOT_TOKEN = '8337544683:AAGCAV3mHtKnlPHSJ2QI8m7cNK49ybJMQ6w';
+        const TELEGRAM_CHAT_ID = '6589826003';
+
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('casinoUsers')) || {};
+        let winHistory = JSON.parse(localStorage.getItem('winHistory')) || [];
+
+        // ==================== ПРОМОКОДЫ ====================
+        const PROMO_CODES = [
+            // 3 ПОПЫТКИ (50 кодов)
+            { code: "GOLD4832", value: 3, used: false },
+            { code: "LUCK8591", value: 3, used: false },
+            { code: "ROYAL2347", value: 3, used: false },
+            { code: "WIN6710", value: 3, used: false },
+            { code: "STAR8902", value: 3, used: false },
+            { code: "MOON4512", value: 3, used: false },
+            { code: "SUN3890", value: 3, used: false },
+            { code: "JACK7563", value: 3, used: false },
+            { code: "POT2341", value: 3, used: false },
+            { code: "VIP8903", value: 3, used: false },
+            { code: "GOLD5623", value: 3, used: false },
+            { code: "LUCK9081", value: 3, used: false },
+            { code: "ROYAL6734", value: 3, used: false },
+            { code: "WIN1239", value: 3, used: false },
+            { code: "STAR8905", value: 3, used: false },
+            { code: "MOON6712", value: 3, used: false },
+            { code: "SUN4567", value: 3, used: false },
+            { code: "JACK2340", value: 3, used: false },
+            { code: "POT7891", value: 3, used: false },
+            { code: "VIP4562", value: 3, used: false },
+            { code: "GOLD8912", value: 3, used: false },
+            { code: "LUCK6730", value: 3, used: false },
+            { code: "ROYAL8902", value: 3, used: false },
+            { code: "WIN5612", value: 3, used: false },
+            { code: "STAR3456", value: 3, used: false },
+            { code: "GOLD7823", value: 3, used: false },
+            { code: "LUCK5619", value: 3, used: false },
+            { code: "ROYAL2349", value: 3, used: false },
+            { code: "WIN8907", value: 3, used: false },
+            { code: "STAR4512", value: 3, used: false },
+            { code: "MOON6734", value: 3, used: false },
+            { code: "SUN1238", value: 3, used: false },
+            { code: "JACK9072", value: 3, used: false },
+            { code: "POT5612", value: 3, used: false },
+            { code: "VIP8901", value: 3, used: false },
+            { code: "GOLD1237", value: 3, used: false },
+            { code: "LUCK7823", value: 3, used: false },
+            { code: "ROYAL5612", value: 3, used: false },
+            { code: "WIN9045", value: 3, used: false },
+            { code: "STAR6723", value: 3, used: false },
+            { code: "MOON4519", value: 3, used: false },
+            { code: "SUN7821", value: 3, used: false },
+            { code: "JACK5612", value: 3, used: false },
+            { code: "POT9082", value: 3, used: false },
+            { code: "VIP1239", value: 3, used: false },
+            { code: "GOLD8904", value: 3, used: false },
+            { code: "LUCK6710", value: 3, used: false },
+            { code: "ROYAL4523", value: 3, used: false },
+            { code: "WIN2390", value: 3, used: false },
+            { code: "STAR7812", value: 3, used: false },
+            
+            // 6 ПОПЫТОК (25 кодов)
+            { code: "GOLD5621", value: 6, used: false },
+            { code: "LUCK8903", value: 6, used: false },
+            { code: "ROYAL6712", value: 6, used: false },
+            { code: "WIN2348", value: 6, used: false },
+            { code: "STAR9072", value: 6, used: false },
+            { code: "MOON5634", value: 6, used: false },
+            { code: "SUN1290", value: 6, used: false },
+            { code: "JACK7834", value: 6, used: false },
+            { code: "POT5619", value: 6, used: false },
+            { code: "VIP2347", value: 6, used: false },
+            { code: "GOLD9081", value: 6, used: false },
+            { code: "LUCK6723", value: 6, used: false },
+            { code: "ROYAL5610", value: 6, used: false },
+            { code: "WIN8923", value: 6, used: false },
+            { code: "STAR4518", value: 6, used: false },
+            { code: "MOON2390", value: 6, used: false },
+            { code: "SUN6712", value: 6, used: false },
+            { code: "JACK4567", value: 6, used: false },
+            { code: "POT8934", value: 6, used: false },
+            { code: "VIP1278", value: 6, used: false },
+            { code: "GOLD5632", value: 6, used: false },
+            { code: "LUCK9087", value: 6, used: false },
+            { code: "ROYAL6719", value: 6, used: false },
+            { code: "WIN4532", value: 6, used: false },
+            { code: "STAR8901", value: 6, used: false },
+            
+            // 12 ПОПЫТОК (25 кодов)
+            { code: "GOLD4561", value: 12, used: false },
+            { code: "LUCK7829", value: 12, used: false },
+            { code: "ROYAL1234", value: 12, used: false },
+            { code: "WIN5678", value: 12, used: false },
+            { code: "STAR9012", value: 12, used: false },
+            { code: "MOON3456", value: 12, used: false },
+            { code: "SUN7890", value: 12, used: false },
+            { code: "JACK2345", value: 12, used: false },
+            { code: "POT6789", value: 12, used: false },
+            { code: "VIP0123", value: 12, used: false },
+            { code: "GOLD4567", value: 12, used: false },
+            { code: "LUCK8901", value: 12, used: false },
+            { code: "ROYAL2345", value: 12, used: false },
+            { code: "WIN6789", value: 12, used: false },
+            { code: "STAR0123", value: 12, used: false },
+            { code: "MOON4567", value: 12, used: false },
+            { code: "SUN8901", value: 12, used: false },
+            { code: "JACK2345", value: 12, used: false },
+            { code: "POT6789", value: 12, used: false },
+            { code: "VIP1234", value: 12, used: false },
+            { code: "GOLD5678", value: 12, used: false },
+            { code: "LUCK9012", value: 12, used: false },
+            { code: "ROYAL3456", value: 12, used: false },
+            { code: "WIN7890", value: 12, used: false },
+            { code: "STAR2345", value: 12, used: false },
+            
+            // 18 ПОПЫТОК (10 кодов)
+            { code: "GOLD5678", value: 18, used: false },
+            { code: "LUCK9012", value: 18, used: false },
+            { code: "ROYAL3456", value: 18, used: false },
+            { code: "WIN7890", value: 18, used: false },
+            { code: "STAR2345", value: 18, used: false },
+            { code: "MOON6789", value: 18, used: false },
+            { code: "SUN1234", value: 18, used: false },
+            { code: "JACK5678", value: 18, used: false },
+            { code: "POT9012", value: 18, used: false },
+            { code: "VIP3456", value: 18, used: false }
+        ];
+
+        let promoCodes = (() => {
+            let saved = localStorage.getItem('promoCodes');
+            if (saved) return JSON.parse(saved);
+            localStorage.setItem('promoCodes', JSON.stringify(PROMO_CODES));
+            return PROMO_CODES;
+        })();
+
+        // Функции эффектов
+        function showWinEffect() {
+            const overlay = document.createElement('div');
+            overlay.className = 'win-overlay';
+            document.body.appendChild(overlay);
+            
+            // Конфетти
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = ['gold', '#ffd700', '#ffaa00', '#ffff00'][Math.floor(Math.random() * 4)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 2000);
+            }
+            
+            setTimeout(() => overlay.remove(), 800);
+        }
+
+        function showLoseEffect() {
+            const overlay = document.createElement('div');
+            overlay.className = 'lose-overlay';
+            document.body.appendChild(overlay);
+            
+            document.body.classList.add('shake');
+            setTimeout(() => document.body.classList.remove('shake'), 400);
+            
+            setTimeout(() => overlay.remove(), 600);
+        }
+
+        function activatePromo() {
+            if (!currentUser) return alert('Войди через Telegram');
+            
+            const input = document.getElementById('promoCode');
+            const code = input.value.trim().toUpperCase();
+            
+            if (!code) return alert('Введи промокод');
+            
+            const promoIndex = promoCodes.findIndex(p => p.code === code && !p.used);
+            
+            if (promoIndex === -1) {
+                alert('❌ Промокод недействителен');
+                showLoseEffect();
+                return;
+            }
+            
+            const promo = promoCodes[promoIndex];
+            promo.used = true;
+            
+            currentUser.spinsLeft += promo.value;
+            
+            document.getElementById('spinsDisplay').textContent = `${currentUser.spinsLeft}/♾️`;
+            
+            localStorage.setItem('promoCodes', JSON.stringify(promoCodes));
+            localStorage.setItem('casinoUsers', JSON.stringify(users));
+            
+            input.value = '';
+            
+            alert(`✅ +${promo.value} попыток!`);
+            showWinEffect();
+            renderGames();
+        }
+
+        function sendTelegramWin(username, amount, game) {
+            winHistory.push({ username, amount });
+            localStorage.setItem('winHistory', JSON.stringify(winHistory));
+            updateWinsList();
+
+            const message = `🔥 IMPERIAL PALACE 🔥\n👑 ${username}\n💰 ${amount} ⭐\n🎮 ${game}\n🕐 ${new Date().toLocaleString('ru')}`;
+            fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: message })
+            }).catch(e => console.log('TG Error:', e));
+        }
+
+        function updateWinsList() {
+            const winsDiv = document.getElementById('winsList');
+            winsDiv.innerHTML = '';
+            winHistory.slice(-8).reverse().forEach(w => {
+                winsDiv.innerHTML += `<div class="win-entry"><span class="win-username">${w.username}</span><span class="win-amount">+${w.amount} ⭐</span></div>`;
+            });
+        }
+
+        function login() {
+            let username = document.getElementById('tgUsername').value.trim();
+            if (!username.startsWith('@')) username = '@' + username;
+            if (username === '@' || username.length < 2) return alert('Введите username');
+
+            if (!users[username]) {
+                users[username] = { username, spinsLeft: 0, balance: 0 };
+            }
+            
+            currentUser = users[username];
+
+            document.getElementById('displayUsername').textContent = currentUser.username;
+            document.getElementById('spinsDisplay').textContent = `${currentUser.spinsLeft}/♾️`;
+            document.getElementById('balanceDisplay').textContent = `${currentUser.balance} ⭐`;
+            document.getElementById('userInfo').classList.add('active');
+            document.getElementById('loginBtn').disabled = true;
+            document.querySelector('#tgUsername').disabled = true;
+            
+            localStorage.setItem('casinoUsers', JSON.stringify(users));
+            renderGames();
+        }
+
+        function canPlay(cost) {
+            if (!currentUser) { alert('Войди через Telegram'); return false; }
+            if (currentUser.spinsLeft < cost) { 
+                alert('Нужны попытки! Активируй промокод'); 
+                showLoseEffect();
+                return false; 
+            }
+            return true;
+        }
+
+        function afterGame(winAmount, gameName, cost) {
+            if (winAmount > 0) {
+                currentUser.balance += winAmount;
+                sendTelegramWin(currentUser.username, winAmount, gameName);
+                showWinEffect();
+            } else {
+                showLoseEffect();
+            }
+            
+            currentUser.spinsLeft -= cost;
+            
+            document.getElementById('spinsDisplay').textContent = `${currentUser.spinsLeft}/♾️`;
+            document.getElementById('balanceDisplay').textContent = `${currentUser.balance} ⭐`;
+            localStorage.setItem('casinoUsers', JSON.stringify(users));
+            
+            if (currentUser.spinsLeft <= 0) renderGames();
+        }
+
+        // ==================== ИГРЫ С УМЕНЬШЕННЫМИ ШАНСАМИ ====================
+        window.playSlots = function() {
+            if (!canPlay(1)) return;
+            
+            document.getElementById('slot1').classList.add('spinning-slot');
+            document.getElementById('slot2').classList.add('spinning-slot');
+            document.getElementById('slot3').classList.add('spinning-slot');
+            
+            setTimeout(() => {
+                const symbols = ['🍒', '🍋', '🍊', '7️⃣', '💎', '💀'];
+                const r1 = symbols[Math.floor(Math.random()*6)];
+                const r2 = symbols[Math.floor(Math.random()*6)];
+                const r3 = symbols[Math.floor(Math.random()*6)];
+                
+                document.getElementById('slot1').textContent = r1;
+                document.getElementById('slot2').textContent = r2;
+                document.getElementById('slot3').textContent = r3;
+                
+                document.getElementById('slot1').classList.remove('spinning-slot');
+                document.getElementById('slot2').classList.remove('spinning-slot');
+                document.getElementById('slot3').classList.remove('spinning-slot');
+
+                let win = 0;
+                // Три одинаковых - очень редкий шанс (1%)
+                if (r1 === r2 && r2 === r3) {
+                    if (r1 === '7️⃣' && Math.random() < 0.01) win = 50;
+                    else if (r1 === '💎' && Math.random() < 0.01) win = 30;
+                    else if (Math.random() < 0.01) win = 20;
+                } 
+                // Два совпадения - 10% шанс
+                else if (r1 === r2 || r2 === r3 || r1 === r3) {
+                    if (Math.random() < 0.1) win = 5;
+                }
+
+                document.getElementById('slotResult').innerHTML = win ? `🎉 WIN ${win} ⭐` : '😢 LOSE';
+                document.getElementById('slotResult').className = `game-result ${win?'win':'lose'}`;
+                afterGame(win, 'Слоты', 1);
+            }, 400);
+        };
+
+        window.playRoulette = function() {
+            if (!canPlay(2)) return;
+            
+            setTimeout(() => {
+                let win = 0;
+                let resultText = '';
+                
+                // Шанс выжить 40%
+                if (Math.random() < 0.4) {
+                    win = 10;
+                    resultText = `🍀 WIN ${win} ⭐`;
+                } else {
+                    resultText = `💥 LOSE -2 ⭐`;
+                    currentUser.balance = Math.max(0, currentUser.balance-2);
+                }
+                
+                document.getElementById('rouletteResult').innerHTML = resultText;
+                document.getElementById('rouletteResult').className = `game-result ${win?'win':'lose'}`;
+                afterGame(win, 'Русская рулетка', 2);
+            }, 500);
+        };
+
+        window.playDice = function() {
+            if (!canPlay(1)) return;
+            
+            document.getElementById('die1').classList.add('rolling-dice');
+            document.getElementById('die2').classList.add('rolling-dice');
+            
+            setTimeout(() => {
+                const d1 = Math.floor(Math.random()*6)+1;
+                const d2 = Math.floor(Math.random()*6)+1;
+                const sum = d1+d2;
+                const sym = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+                
+                document.getElementById('die1').textContent = sym[d1-1];
+                document.getElementById('die2').textContent = sym[d2-1];
+                document.getElementById('die1').classList.remove('rolling-dice');
+                document.getElementById('die2').classList.remove('rolling-dice');
+                
+                let win = 0;
+                const diceRand = Math.random();
+                // 7-9: 20% шанс
+                if (sum >= 7 && sum <= 9 && diceRand < 0.2) win = 7;
+                // 10+: 10% шанс
+                else if (sum >= 10 && diceRand < 0.1) win = 15;
+                
+                document.getElementById('diceResult').innerHTML = win ? `🎲 WIN ${win} ⭐` : `😢 SUM ${sum}`;
+                document.getElementById('diceResult').className = `game-result ${win?'win':'lose'}`;
+                afterGame(win, 'Кости', 1);
+            }, 800);
+        };
+
+        window.playKeno = function() {
+            if (!canPlay(1)) return;
+            let matches = 0;
+            for (let i = 0; i < 5; i++) if (Math.random() < 0.3) matches++; // 30% шанс совпадения
+            
+            let win = 0;
+            if (matches >= 5 && Math.random() < 0.3) win = 25; // 30% шанс при 5 совпадениях
+            else if (matches >= 4 && Math.random() < 0.2) win = 12; // 20% шанс
+            else if (matches >= 3 && Math.random() < 0.1) win = 5; // 10% шанс
+            
+            document.getElementById('kenoResult').innerHTML = win ? `🎱 WIN ${win} ⭐` : `🎱 ${matches}/5`;
+            document.getElementById('kenoResult').className = `game-result ${win?'win':'lose'}`;
+            afterGame(win, 'Кено', 1);
+        };
+
+        window.playPoker = function() {
+            if (!canPlay(2)) return;
+            document.getElementById('pokerCard').classList.add('flipping-card');
+            setTimeout(() => {
+                const player = Math.random();
+                const casino = Math.random();
+                let win = 0;
+                
+                // Шанс выигрыша 30%
+                if (player > casino && Math.random() < 0.3) win = 10;
+                else if (Math.abs(player - casino) < 0.05 && Math.random() < 0.1) win = 5; // Ничья 10%
+                else currentUser.balance = Math.max(0, currentUser.balance-2);
+                
+                document.getElementById('pokerCard').classList.remove('flipping-card');
+                document.getElementById('pokerResult').innerHTML = win ? `🃏 WIN ${win} ⭐` : `🃏 LOSE -2 ⭐`;
+                document.getElementById('pokerResult').className = `game-result ${win?'win':'lose'}`;
+                afterGame(win, 'Покер', 2);
+            }, 600);
+        };
+
+        window.playWheel = function() {
+            if (!canPlay(1)) return;
+            document.getElementById('wheel').classList.add('spinning-wheel');
+            setTimeout(() => {
+                const multRand = Math.random();
+                let mult;
+                // Новые веса: 0 (45%), 1 (25%), 2 (12%), 3 (8%), 5 (6%), 10 (4%)
+                if (multRand < 0.45) mult = 0;
+                else if (multRand < 0.70) mult = 1;
+                else if (multRand < 0.82) mult = 2;
+                else if (multRand < 0.90) mult = 3;
+                else if (multRand < 0.96) mult = 5;
+                else mult = 10;
+                
+                let win = mult * 2;
+                document.getElementById('wheel').classList.remove('spinning-wheel');
+                document.getElementById('wheelResult').innerHTML = win ? `🎡 x${mult} = ${win} ⭐` : '🎡 0 ⭐';
+                document.getElementById('wheelResult').className = `game-result ${win?'win':'lose'}`;
+                afterGame(win, 'Колесо', 1);
+            }, 2800);
+        };
+
+        window.playCoin = function() {
+            if (!canPlay(1)) return;
+            document.getElementById('coin').classList.add('tossing-coin');
+            setTimeout(() => {
+                const side = Math.random() > 0.5 ? 'ОРЁЛ' : 'РЕШКА';
+                // Шанс выигрыша 35%
+                const win = Math.random() < 0.35 ? 3 : 0;
+                document.getElementById('coin').classList.remove('tossing-coin');
+                document.getElementById('coinResult').innerHTML = win ? `🪙 ${side} +3 ⭐` : `🪙 ${side}`;
+                document.getElementById('coinResult').className = `game-result ${win?'win':'lose'}`;
+                afterGame(win, 'Орёл/Решка', 1);
+            }, 1000);
+        };
+
+        window.playCraps = function() {
+            if (!canPlay(2)) return;
+            const d1 = Math.floor(Math.random()*6)+1, d2 = Math.floor(Math.random()*6)+1, sum = d1+d2;
+            let win = 0;
+            
+            if (sum === 7 || sum === 11) {
+                if (Math.random() < 0.3) win = 15; // 30% шанс
+            } else if (sum !== 2 && sum !== 3 && sum !== 12) {
+                if (Math.random() < 0.2) win = 7; // 20% шанс
+            }
+            
+            if (!win) currentUser.balance = Math.max(0, currentUser.balance-2);
+            
+            document.getElementById('crapsResult').innerHTML = win ? `🎲 ${sum} WIN ${win} ⭐` : `🎲 ${sum} LOSE -2 ⭐`;
+            document.getElementById('crapsResult').className = `game-result ${win?'win':'lose'}`;
+            afterGame(win, 'Крэпс', 2);
+        };
+
+        window.playBlackjack = function() {
+            if (!canPlay(2)) return;
+            const player = Math.floor(Math.random()*13)+6;
+            const dealer = Math.floor(Math.random()*13)+6;
+            let win = 0;
+            
+            if (player > 21) win = 0;
+            else if (dealer > 21 || player > dealer) {
+                if (Math.random() < 0.25) win = 12; // 25% шанс
+            } else if (player === dealer) {
+                if (Math.random() < 0.1) win = 5; // 10% шанс
+            }
+            
+            if (!win) currentUser.balance = Math.max(0, currentUser.balance-2);
+            
+            document.getElementById('blackjackResult').innerHTML = win ? `♠️ ${player} vs ${dealer} WIN ${win} ⭐` : `♠️ ${player} vs ${dealer} LOSE -2 ⭐`;
+            document.getElementById('blackjackResult').className = `game-result ${win?'win':'lose'}`;
+            afterGame(win, 'Блэкджек', 2);
+        };
+
+        window.playMines = function() {
+            if (!canPlay(1)) return;
+            const mine = Math.floor(Math.random() * 9);
+            const pick = Math.floor(Math.random() * 9);
+            let win = 0;
+            
+            if (pick !== mine) {
+                // 40% шанс выигрыша если не бомба
+                if (Math.random() < 0.4) win = 8;
+            }
+            
+            if (!win) {
+                document.getElementById('mineCell' + pick).classList.add('explode-mine');
+                setTimeout(() => {
+                    document.getElementById('mineCell' + pick).classList.remove('explode-mine');
+                }, 600);
+                currentUser.balance = Math.max(0, currentUser.balance-1);
+            }
+            
+            document.getElementById('minesResult').innerHTML = win ? `💣 WIN ${win} ⭐` : `💥 BOMB! -1 ⭐`;
+            document.getElementById('minesResult').className = `game-result ${win?'win':'lose'}`;
+            afterGame(win, 'Майнсвипер', 1);
+        };
+
+        function renderGames() {
+            const grid = document.getElementById('gamesGrid');
+            const disabled = (currentUser?.spinsLeft ?? 0) <= 0 ? 'disabled' : '';
+            
+            grid.innerHTML = `
+                <div class="game-card">
+                    <div class="game-title">🎰 SLOTS</div>
+                    <div class="slot-machine">
+                        <div class="reels">
+                            <div class="reel" id="slot1">🍒</div>
+                            <div class="reel" id="slot2">🍒</div>
+                            <div class="reel" id="slot3">🍒</div>
+                        </div>
+                        <button class="game-button" onclick="playSlots()" ${disabled}>SPIN (1 ⭐)</button>
+                        <div class="game-result" id="slotResult"></div>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-title">🔫 ROULETTE</div>
+                    <div class="russian-roulette">
+                        <div class="chambers" id="chambers">
+                            ${Array(6).fill('<div class="chamber"></div>').join('')}
+                        </div>
+                        <button class="game-button" onclick="playRoulette()" ${disabled}>SHOOT (2 ⭐)</button>
+                        <div class="game-result" id="rouletteResult"></div>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-title">🎲 DICE</div>
+                    <div class="dice-game">
+                        <div class="dice-container">
+                            <div class="die" id="die1">⚀</div>
+                            <div class="die" id="die2">⚀</div>
+                        </div>
+                        <button class="game-button" onclick="playDice()" ${disabled}>ROLL (1 ⭐)</button>
+                        <div class="game-result" id="diceResult"></div>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-title">🎱 KENO</div>
+                    <div style="padding:20px; text-align:center; color:white; font-size:1.3rem;">PICK 5 NUMBERS</div>
+                    <button class="game-button" onclick="playKeno()" ${disabled}>PLAY (1 ⭐)</button>
+                    <div class="game-result" id="kenoResult"></div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-title">🃏 POKER</div>
+                    <div style="font-size:5rem; text-align:center; filter:drop-shadow(0 0 20px gold);" id="pokerCard">🃏</div>
+                    <button class="game-button" onclick="playPoker()" ${disabled}>PLAY (2 ⭐)</button>
+                    <div class="game-result" id="pokerResult"></div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-title">🎡 WHEEL</div>
+                    <div class="wheel" id="wheel"></div>
+                    <button class="game-button" onclick="playWheel()" ${disabled}>SPIN (1 ⭐)</button>
+                    <div class="game-result" id="wheelResult"></div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-title">🪙 COIN</div>
+                    <div style="font-size:5rem; text-align:center; filter:drop-shadow(0 0 20px gold);" id="coin">🪙</div>
+                    <button class="game-button" onclick="playCoin()" ${disabled}>FLIP (1 ⭐)</button>
+                    <div class="game-result" id="coinResult"></div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-title">🎲 CRAPS</div>
+                    <div style="color:white; text-align:center; font-size:1.3rem;">BET ON 7/11</div>
+                    <button class="game-button" onclick="playCraps()" ${disabled}>ROLL (2 ⭐)</button>
+                    <div class="game-result" id="crapsResult"></div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-title">♠️ BLACKJACK</div>
+                    <div style="color:white; text-align:center; font-size:1.3rem;">21</div>
+                    <button class="game-button" onclick="playBlackjack()" ${disabled}>PLAY (2 ⭐)</button>
+                    <div class="game-result" id="blackjackResult"></div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-title">💣 MINESWEEPER</div>
+                    <div class="mines-grid">
+                        ${Array(9).fill(0).map((_,i) => `<div class="mine-cell" id="mineCell${i}">?</div>`).join('')}
+                    </div>
+                    <button class="game-button" onclick="playMines()" ${disabled}>DIG (1 ⭐)</button>
+                    <div class="game-result" id="minesResult"></div>
+                </div>
+            `;
+        }
+
+        updateWinsList();
+        renderGames();
+    </script>
+</body>
+</html>
